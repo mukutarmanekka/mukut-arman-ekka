@@ -1,0 +1,31 @@
+/* About section redesign — editorial layout with a clearer personal story */
+.about-redesign{padding-top:105px;padding-bottom:42px;background:#151713;position:relative;overflow:hidden}
+.about-redesign:before{content:"MAE";position:absolute;right:-.035em;top:130px;font-size:clamp(180px,30vw,420px);line-height:.8;font-weight:800;letter-spacing:-.12em;color:rgba(240,240,233,.018);pointer-events:none}
+.about-redesign-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;margin-bottom:55px}
+.about-redesign-top .eyebrow{margin:0}
+.about-redesign .about-stamp{width:104px;height:104px;margin-right:3%;flex-shrink:0}
+.about-redesign-intro{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:end;position:relative;z-index:1;padding-bottom:78px}
+.about-kicker,.about-copy-index,.about-focus-heading,.about-redesign-foot{font-family:var(--mono);font-size:9px;letter-spacing:.13em;color:var(--acid)}
+.about-redesign-title h2{font-size:clamp(58px,7.5vw,104px);line-height:.94;letter-spacing:-.09em;font-weight:600;margin:22px 0 0;max-width:760px}
+.about-redesign-title h2 span{color:#7e8574}
+.about-redesign-copy{max-width:440px;padding-bottom:7px}
+.about-copy-index{display:block;color:#777d6f;margin-bottom:24px}
+.about-redesign-copy p{font-size:13px;line-height:2;color:#a4a99b;margin:0 0 18px}
+.about-redesign-copy strong{color:var(--ink);font-weight:700}
+.about-redesign-copy .underlined-link{display:inline-block;margin-top:9px}
+.about-focus{position:relative;z-index:1;border-top:1px solid #3b4034}
+.about-focus-heading{display:flex;justify-content:space-between;padding:19px 0;color:#828879;font-size:8px}
+.about-focus-heading span:first-child{color:var(--acid)}
+.about-focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #3b4034}
+.about-focus-card{min-height:190px;padding:23px 23px 20px;display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:background .25s,border-color .25s}
+.about-focus-card+.about-focus-card{border-left:1px solid #3b4034}
+.about-focus-card:hover{background:#1c2118}
+.focus-number{font-family:var(--mono);font-size:9px;color:var(--acid)}
+.about-focus-card h3{font-size:clamp(17px,1.7vw,22px);letter-spacing:-.055em;font-weight:600;margin:24px 0 9px}
+.about-focus-card p{font-size:11px;line-height:1.8;color:#92988a;max-width:280px;margin:0}
+.focus-mark{position:absolute;right:22px;top:18px;color:#697653;font-size:16px;transition:transform .25s,color .25s}
+.about-focus-card:hover .focus-mark{transform:translate(3px,-3px);color:var(--acid)}
+.about-redesign-foot{display:flex;justify-content:space-between;gap:15px;padding-top:24px;color:#72796b;font-size:8px}
+.about-redesign-foot b{color:var(--acid);font-size:13px;margin-left:7px}
+@media(max-width:850px){.about-redesign-intro{gap:6%;grid-template-columns:1fr .9fr}.about-redesign-title h2{font-size:clamp(55px,8vw,76px)}.about-focus-card{padding:20px 17px;min-height:205px}}
+@media(max-width:680px){.about-redesign{padding-top:78px;padding-bottom:28px}.about-redesign-top{margin-bottom:42px;align-items:flex-start}.about-redesign-top .eyebrow{max-width:230px;line-height:1.8}.about-redesign .about-stamp{width:78px;height:78px;font-size:16px;margin-right:0}.about-redesign .about-stamp small{font-size:5px}.about-redesign-intro{grid-template-columns:1fr;gap:35px;padding-bottom:48px}.about-redesign-title h2{font-size:clamp(54px,13vw,76px)}.about-redesign-copy{max-width:none;padding-left:16px;border-left:1px solid #596744}.about-redesign-copy p{font-size:12px}.about-focus-heading span:last-child{display:none}.about-focus-grid{grid-template-columns:1fr}.about-focus-card{min-height:155px;padding:19px 18px}.about-focus-card+.about-focus-card{border-left:0;border-top:1px solid #3b4034}.about-focus-card h3{margin:15px 0 7px}.about-redesign-foot{flex-wrap:wrap;font-size:7px}.about-redesign-foot span:nth-child(2){display:none}}

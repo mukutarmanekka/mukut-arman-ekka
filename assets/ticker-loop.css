@@ -1,0 +1,6 @@
+.ticker{overflow:hidden}
+.ticker-track{display:flex;width:max-content;min-width:0;justify-content:flex-start;gap:0;padding:0;animation:ticker-seamless 64s linear infinite;will-change:transform}
+.ticker-group{display:flex;flex:none;align-items:center;justify-content:flex-start;gap:34px;padding-right:34px;white-space:nowrap}
+@keyframes ticker-seamless{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;transform:none}}

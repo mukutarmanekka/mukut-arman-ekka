@@ -1,0 +1,10 @@
+/* Site-wide keyboard accessibility polish. */
+.skip-link{position:fixed;top:-60px;left:16px;z-index:100;padding:12px 16px;background:var(--acid);color:#171a12;font:700 11px var(--mono);transition:top .2s}
+.skip-link:focus{top:14px}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--acid);outline-offset:4px}
+:where(a,button):focus:not(:focus-visible){outline:none}
+.contact-section :where(a,button):focus-visible{outline-color:#46542d}
+.project-link-pending{font-size:10px;color:#73796a;cursor:default}
+.filter:focus-visible{border-color:var(--acid);color:var(--acid)}
+.mobile-menu a:focus-visible{outline-offset:5px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mobile-menu{transition:none}}

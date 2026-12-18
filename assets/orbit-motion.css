@@ -1,0 +1,33 @@
+/* Slow orbital motion around the profile portrait */
+.hero-art .orbit {
+  transform-origin: center center;
+  will-change: transform;
+}
+.hero-art .orbit-one {
+  animation: orbit-spin-one 26s linear infinite;
+}
+.hero-art .orbit-two {
+  animation: orbit-spin-two 34s linear infinite reverse;
+}
+.hero-art .orbit-three {
+  animation: orbit-spin-three 42s linear infinite;
+}
+@keyframes orbit-spin-one {
+  from { transform: rotate(-27deg); }
+  to { transform: rotate(333deg); }
+}
+@keyframes orbit-spin-two {
+  from { transform: rotate(48deg); }
+  to { transform: rotate(408deg); }
+}
+@keyframes orbit-spin-three {
+  from { transform: rotate(72deg); }
+  to { transform: rotate(432deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-art .orbit-one,
+  .hero-art .orbit-two,
+  .hero-art .orbit-three {
+    animation: none;
+  }
+}

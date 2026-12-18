@@ -1,0 +1,36 @@
+/* Contact form — restrained dark panel, using the portfolio's lime accent. */
+.contact-form-panel{margin-top:46px;padding:clamp(22px,4vw,42px);background:#090a08;border:1px solid #34372f;position:relative;overflow:hidden}
+.contact-form-panel:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(198,243,107,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(198,243,107,.12) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,#000,transparent 82%)}
+.contact-form-heading,.contact-form{position:relative;z-index:1}
+.contact-form-heading>span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--acid)}
+.contact-form-heading p{font-size:clamp(18px,2.4vw,25px);font-weight:600;letter-spacing:-.04em;margin:10px 0 30px;color:var(--ink)}
+.contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px}
+.form-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.form-field label{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#b3b7a8;text-transform:uppercase}
+.form-field label span{color:var(--acid)}
+.form-field input,.form-field textarea{width:100%;min-width:0;border:1px solid #687052;border-radius:2px;background:rgba(8,9,7,.88);color:var(--ink);padding:15px 17px;font:500 14px var(--sans);outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.form-field input{height:54px}
+.form-field textarea{min-height:155px;resize:vertical;line-height:1.7}
+.form-field input::placeholder,.form-field textarea::placeholder{color:#777d6e;opacity:1}
+.form-field input:hover,.form-field textarea:hover{border-color:#8a956d}
+.form-field input:focus,.form-field textarea:focus{border-color:var(--acid);box-shadow:0 0 0 3px rgba(198,243,107,.12)}
+.form-field input[aria-invalid="true"],.form-field textarea[aria-invalid="true"]{border-color:var(--acid)}
+.form-subject,.form-message,.form-submit-row{grid-column:1/-1}
+.form-error{min-height:0;color:var(--acid);font-size:10px;line-height:1.5}
+.form-error:empty{display:none}
+.form-submit-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:2px}
+.contact-submit{min-height:50px;border:1px solid var(--acid);border-radius:2px;background:var(--acid);color:#171a12;padding:14px 22px;display:inline-flex;align-items:center;gap:13px;font:800 11px var(--sans);letter-spacing:.035em;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.contact-submit:hover{background:#b3df5c;border-color:#b3df5c;transform:translateY(-1px)}
+.contact-submit:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px rgba(198,243,107,.35)}
+.contact-submit:disabled{opacity:.65;cursor:wait;transform:none}
+.contact-submit span{color:#171a12;font-size:15px}
+.form-status{font-size:11px;color:var(--acid);margin:0;line-height:1.7;max-width:480px}
+.form-status[data-state="error"]{color:#d8dfb9}
+.form-status[data-state="success"]{color:var(--acid)}
+.form-privacy{position:relative;z-index:1;font-size:10px;color:#8c9281;margin:17px 0 0;line-height:1.7}
+.form-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.contact-detail a{display:inline-block;font-size:11px;color:#263218;margin-top:6px;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#657b3d;text-underline-offset:3px}
+.contact-detail a:hover{color:#536a30}
+.contact-detail a:focus-visible,.contact-links a:focus-visible{outline:2px solid #46542d;outline-offset:4px}
+@media(max-width:900px){.contact-detail{align-items:flex-start;padding:18px 12px}.contact-detail p,.contact-detail a{font-size:10px;line-height:1.6}}
+@media(max-width:680px){.contact-form-panel{margin-top:32px;padding:22px 17px}.contact-form{grid-template-columns:minmax(0,1fr);gap:16px}.form-subject,.form-message,.form-submit-row{grid-column:auto}.form-field textarea{min-height:140px}.form-submit-row{align-items:flex-start;flex-direction:column;gap:12px}.contact-detail{padding:15px 5px}.contact-detail p,.contact-detail a{font-size:11px}}
