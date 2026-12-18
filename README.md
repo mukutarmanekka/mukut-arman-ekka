@@ -45,9 +45,9 @@ The site is plain HTML, CSS and JavaScript. There is no package manager, build s
 
 ## Contact form
 
-The contact form uses FormSubmit's AJAX endpoint and sends submissions to the address configured in the form action in `index.html`. No API keys, SMTP credentials, backend, or environment variables are required by this static site.
+The contact form uses FormSubmit's standard HTML POST endpoint and sends submissions to the address configured in the form action in `index.html`. This avoids cross-origin AJAX/CORS dependencies. No API keys, SMTP credentials, backend, or environment variables are required by this static site.
 
-Before the form can deliver its first message, deploy the site and submit a real test message. FormSubmit sends an activation email to the recipient address; confirm that email to activate delivery. The frontend reports success only when FormSubmit returns a successful JSON response. If the service is not activated or is unavailable, the form displays an error and directs visitors to the email link.
+Before the form can deliver its first message, deploy the site and submit a real test message. FormSubmit sends an activation email to the recipient address; confirm that email to activate delivery. After FormSubmit accepts a submission, it redirects visitors back to the portfolio with a success status. If the service is not activated or rejects a submission, FormSubmit displays its own error or activation response instead of showing a false success message.
 
 The form includes required-field and email validation plus a honeypot spam field. To change the recipient, update the FormSubmit AJAX URL in the form's `action` attribute in `index.html`.
 

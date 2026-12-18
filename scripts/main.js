@@ -112,6 +112,13 @@
   }).join("");
   const contactForm = document.getElementById("contact-form");
   if (contactForm) {
+    const returnParams = new URLSearchParams(window.location.search);
+    if (returnParams.get("contact") === "sent") {
+      const returnedStatus = document.getElementById("form-status");
+      returnedStatus.textContent = "Your message has been submitted. Thank you for reaching out ? I'll get back to you soon.";
+      returnedStatus.dataset.state = "success";
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+    }
     const submitButton = contactForm.querySelector('button[type="submit"]');
     const formStatus = document.getElementById("form-status");
     const formFields = [
@@ -183,54 +190,13 @@
       formStatus.textContent = "Sending your message…";
       formStatus.dataset.state = "loading";
 
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 30000);
-      try {
-        // FormSubmit's AJAX endpoint expects JSON, not multipart FormData.
-        const payload = Object.fromEntries(new FormData(contactForm).entries());
-        const response = await fetch(contactForm.action, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-
-        const responseText = await response.text();
-        let result;
-        try {
-          result = JSON.parse(responseText);
-        } catch {
-          throw new Error("The email service returned an unreadable response. Please email me directly.");
-        }
-
-        // FormSubmit may return HTTP 200 even when it rejects a submission.
-        if (!response.ok || !result || String(result.success) !== "true") {
-          throw new Error(result?.message || "The email service did not accept the message.");
-        }
-
-        contactForm.reset();
-        formFields.forEach(clearFieldError);
-        formStatus.textContent = "Your message has been submitted. Thank you for reaching out. I'll get back to you soon.";
-        formStatus.dataset.state = "success";
-      } catch (error) {
-        console.error("Contact form submission failed:", error);
-        formStatus.textContent = error.name === "AbortError"
-          ? "The request timed out. Your message was not confirmed as sent; please try again or email me directly."
-          : error instanceof TypeError
-            ? "Could not connect to the email service. Please check your connection or email me directly."
-            : (error.message || "Your message could not be sent. Please try again or email me directly.");
-        formStatus.dataset.state = "error";
-      } finally {
-        window.clearTimeout(timeout);
-        submitting = false;
-        submitButton.disabled = false;
-        submitButton.removeAttribute("aria-busy");
-        submitButton.innerHTML = '<span aria-hidden="true">\u2197</span> SEND MESSAGE';
-        contactForm.setAttribute("aria-busy", "false");
-      }
+      // Use FormSubmit's standard HTML POST endpoint. This avoids browser CORS/AJAX
+      // dependencies; FormSubmit handles delivery and redirects back only after acceptance.
+      formStatus.textContent = "Submitting your message?";
+      formStatus.dataset.state = "loading";
+      submitButton.innerHTML = '<span aria-hidden="true">\u2026</span> SENDING';
+      contactForm.setAttribute("aria-busy", "true");
+      HTMLFormElement.prototype.submit.call(contactForm);
     });
   }
 
