@@ -49,7 +49,7 @@ The contact form uses FormSubmit's standard HTML POST endpoint and sends submiss
 
 Before the form can deliver its first message, deploy the site and submit a real test message. FormSubmit sends an activation email to the recipient address; confirm that email to activate delivery. After FormSubmit accepts a submission, it redirects visitors back to the portfolio with a success status. If the service is not activated or rejects a submission, FormSubmit displays its own error or activation response instead of showing a false success message.
 
-The form includes required-field and email validation plus a honeypot spam field. To change the recipient, update the FormSubmit AJAX URL in the form's `action` attribute in `index.html`.
+The form includes required-field and email validation plus a honeypot spam field. To change the recipient, update the FormSubmit endpoint in the form's `action` attribute in `index.html`.
 
 ## Design notes
 

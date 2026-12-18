@@ -115,7 +115,7 @@
     const returnParams = new URLSearchParams(window.location.search);
     if (returnParams.get("contact") === "sent") {
       const returnedStatus = document.getElementById("form-status");
-      returnedStatus.textContent = "Your message has been submitted. Thank you for reaching out ? I'll get back to you soon.";
+      returnedStatus.textContent = "Your message has been submitted. Thank you for reaching out. I'll get back to you soon.";
       returnedStatus.dataset.state = "success";
       window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
     }
@@ -192,7 +192,7 @@
 
       // Use FormSubmit's standard HTML POST endpoint. This avoids browser CORS/AJAX
       // dependencies; FormSubmit handles delivery and redirects back only after acceptance.
-      formStatus.textContent = "Submitting your message?";
+      formStatus.textContent = "Submitting your message...";
       formStatus.dataset.state = "loading";
       submitButton.innerHTML = '<span aria-hidden="true">\u2026</span> SENDING';
       contactForm.setAttribute("aria-busy", "true");
